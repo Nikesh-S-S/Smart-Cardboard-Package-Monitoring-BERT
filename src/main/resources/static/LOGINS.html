@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIN - LEANN CARTONS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="LOGINS.css">
+    <link rel="stylesheet" href="chatbot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Add SweetAlert2 CSS and JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="Main-Container">
+        <!-- Navigation Bar -->
+         <header class="Nav-Bar">
+            <div class="Logo">
+                <img src="./Images/Logo.png" alt="Leann Cartons Logo">
+            </div>
+            <nav class="Nav-Items">
+                <a href="INDEX.html">HOME</a>
+                <a href="INFRA.html">INFRASTRUCTURE</a>
+                <a href="PRODUCTS.html">PRODUCTS</a>
+                <a href="ABOUT.html">ABOUT US</a>
+                <a href="LOGINS.html" class="Active">LOGINS</a>
+            </nav>
+         </header>
+
+         <!-- Login & Register Section -->
+         <div class="Login-Section">
+            <div class="form-container">
+                <!-- Login Form -->
+                <div class="form-box" id="login-box">
+                    <h2>Login</h2>
+                    <form onsubmit="return userLogin(event);">
+                        <div class="input-box">
+                            <input type="email" id="login-username" required>
+                            <label>Email Address</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" id="login-password" required>
+                            <label>Password</label>
+                        </div>
+                        <button type="submit">Login</button>
+                        <p class="switch" onclick="toggleForm()">Don't have an account? Register</p>
+                    </form>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-box hidden" id="register-box">
+                    <h2>Register</h2>
+                    <form onsubmit="return registerUser(event);">
+                        <div class="input-box">
+                            <input type="text" id="register-name" required>
+                            <label>Full Name</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="email" id="register-email" required>
+                            <label>Email</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" id="register-password" required>
+                            <label>Password</label>
+                        </div>
+                        <div class="input-box">
+                            <input type="password" id="confirm-password" required>
+                            <label>Confirm Password</label>
+                        </div>
+                        <p class="error-message" id="error-msg"></p>
+                        <button type="submit">Register</button>
+                        <p class="switch" onclick="toggleForm()">Already have an account? Login</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Section -->
+        <div class="Admin-Login">
+            <div class="form-container">
+                <h2>Admin Login</h2>
+                <form onsubmit="return adminLogin(event);">
+                    <div class="input-box">
+                        <input type="text" id="admin-username" required>
+                        <label>Username</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="admin-password" required>
+                        <label>Password</label>
+                    </div>
+                    <div class="error-message" id="admin-error-msg"></div>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+
+         </div>
+         <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="./INDEX.html">HOME</a></li>
+                        <li><a href="./INFRA.html">INFRASTRUCTURE</a></li>
+                        <li><a href="./PRODUCTS.html">PRODUCTS</a></li>
+                        <li><a href="./ABOUT.html">ABOUT US</a></li>
+                        <li><a href="LOGINS.html">LOGINS</a></li>
+                    </ul>
+                </div>
+                <div class="footer-about">
+                    <h3>About Us</h3>
+                    <p>Leann Cartons is a leading independent single source solution for a complete portfolio of corrugated packaging producer with a well-earned reputation of the most dynamic and progressive companies in the South Indian packaging industry</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p>Phone: +91 9840855630<a href=""></a></p>
+                    <p>Address: Survey No :  221/5B, 221/6B, Eraiyur Sriperambadur Taluk, Mathur (Post)Kancheepuram District - 602105</p>
+                    <p>EMAIL: marketing@leanncartons.in</p>
+                </div>
+                <div class="footer-follow">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-bottom">
+                <p>&copy; Copyright @ Leann Cartons 2018.</p>
+                <p>Privacy Policy | Terms of Service</p>
+            </div>
+        </footer>
+
+    <script src="LOGINS.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>

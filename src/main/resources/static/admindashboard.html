@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEANN CARTONS - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admindashboard.css">
+    <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            <h1>LEANN CARTONS</h1>
+            <span class="admin-badge">Admin Panel</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="active" onclick="showSection('dashboard')">
+                <i class="fas fa-chart-line"></i> Dashboard
+            </a>
+            <a href="#users" onclick="showSection('users')">
+                <i class="fas fa-users"></i> Users
+            </a>
+            <a href="#orders" onclick="showSection('orders')">
+                <i class="fas fa-shopping-cart"></i> Orders
+            </a>
+            <a href="#stock" onclick="showSection('stock')">
+                <i class="fas fa-boxes"></i> Stock
+            </a>
+            <a href="#ml-insights" onclick="showSection('ml-insights')">
+                <i class="fas fa-brain"></i> ML Insights
+            </a>
+            <a href="#" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Overview -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-info">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div class="stat-info">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-box"></i>
+                    <div class="stat-info">
+                        <h3>Total Products</h3>
+                        <p id="totalProducts">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="stat-info">
+                        <h3>Pending Orders</h3>
+                        <p id="pendingOrders">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-container">
+                    <h3>Recent Orders</h3>
+                    <div id="recentOrdersChart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>Top Products</h3>
+                    <div id="topProductsChart"></div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <div id="activityList">
+                    <!-- Activity items will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Users Management -->
+        <section id="users" class="section">
+            <div class="section-header">
+                <h2>User Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="userSearch" placeholder="Search users...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="users-list" id="usersList">
+                <!-- Users will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Orders Management -->
+        <section id="orders" class="section">
+            <div class="section-header">
+                <h2>Order Management</h2>
+                <div class="filter-options">
+                    <select id="orderStatusFilter">
+                        <option value="all">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <div class="search-bar">
+                        <input type="text" id="orderSearch" placeholder="Search orders...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="orders-list" id="ordersList">
+                <!-- Orders will be dynamically loaded here -->
+            </div>
+        </section>
+
+        <!-- Stock Management -->
+        <section id="stock" class="section">
+            <div class="section-header">
+                <h2>Stock Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="stockSearch" placeholder="Search products...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- Products Display Section -->
+            <div class="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+
+            <!-- Stock Table Section -->
+            <div class="section-header" style="margin-top: 2rem;">
+                <h2>Stock Details</h2>
+            </div>
+            <div class="stock-table-container">
+                <table class="stock-table">
+                    <thead>
+                        <tr>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Current Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockTableBody">
+                        <!-- Stock items will be dynamically loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ML Insights Section -->
+        <section id="ml-insights" class="section">
+            <h2>🤖 Machine Learning Insights</h2>
+            <p style="color: #666; margin-bottom: 20px;">AI-powered analytics and predictions for business intelligence</p>
+            
+            <div class="ml-features-container">
+                <!-- Customer Segmentation -->
+                <div class="ml-feature-card">
+                    <h3>👥 Customer Segmentation</h3>
+                    <p>Analyze customer behavior and segment them using RFM analysis and K-Means clustering</p>
+                    <div class="ml-input-group">
+                        <label>Select User:</label>
+                        <select id="adminUserId" onchange="loadUserSegmentInfo()">
+                            <option value="">-- Loading users... --</option>
+                        </select>
+                    </div>
+                    <button class="ml-btn" onclick="segmentCustomer()">
+                        <i class="fas fa-users"></i> Analyze Customer
+                    </button>
+                    <div class="ml-result-box" id="adminSegmentResult">
+                        <p style="color: #999; text-align: center; padding: 20px;">Select a user from the dropdown and click to analyze</p>
+                    </div>
+                </div>
+
+                <!-- Sales Prediction -->
+                <div class="ml-feature-card">
+                    <h3>📈 Sales Prediction</h3>
+                    <p>Forecast future sales using XGBoost regression</p>
+                    <div class="ml-input-group">
+                        <label>Forecast Period (days):</label>
+                        <input type="number" id="adminSalesPeriods" value="30" min="1" max="90">
+                    </div>
+                    <button class="ml-btn" onclick="predictSales()">
+                        <i class="fas fa-chart-line"></i> Predict Sales
+                    </button>
+                    <div class="ml-result-box" id="adminSalesResult">
+                        <p style="color: #999; text-align: center; padding: 20px;">Enter period and click to forecast</p>
+                    </div>
+                </div>
+
+                <!-- Demand Forecasting -->
+                <div class="ml-feature-card">
+                    <h3>📊 Demand Forecasting</h3>
+                    <p>Predict product demand using ARIMA time series analysis</p>
+                    <div class="ml-input-group">
+                        <label>Product ID (optional):</label>
+                        <input type="number" id="adminDemandProductId" placeholder="Leave empty for all products">
+                    </div>
+                    <div class="ml-input-group">
+                        <label>Forecast Period (days):</label>
+                        <input type="number" id="adminDemandPeriods" value="7" min="1" max="30">
+                    </div>
+                    <button class="ml-btn" onclick="forecastDemand()">
+                        <i class="fas fa-calendar-alt"></i> Forecast Demand
+                    </button>
+                    <div class="ml-result-box" id="adminDemandResult">
+                        <p style="color: #999; text-align: center; padding: 20px;">Enter details and click to forecast</p>
+                    </div>
+                </div>
+
+                <!-- ML Service Health -->
+                <div class="ml-feature-card">
+                    <h3>💚 ML Service Health</h3>
+                    <p>Check the status of all ML models and services</p>
+                    <button class="ml-btn" onclick="checkMLHealth()">
+                        <i class="fas fa-heartbeat"></i> Check Health
+                    </button>
+                    <div class="ml-result-box" id="adminHealthResult">
+                        <p style="color: #999; text-align: center; padding: 20px;">Click to check ML service status</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button onclick="closeAddProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" id="productPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="productDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="productStock" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="productImage" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="button" onclick="closeAddProductModal()">Cancel</button>
+                    <button type="submit">Add Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Stock Modal -->
+    <div class="modal" id="addStockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Stock</h3>
+                <button onclick="closeAddStockModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addStockForm">
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" id="stockProductName" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Current Stock</label>
+                    <input type="number" id="currentStock" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Additional Stock</label>
+                    <input type="number" id="additionalStock" required min="1">
+                </div>
+                <div class="form-buttons">
+                    <button type="button" onclick="closeAddStockModal()">Cancel</button>
+                    <button type="submit">Add Stock</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admindashboard.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
